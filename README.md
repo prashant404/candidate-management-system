@@ -23,32 +23,6 @@ A RESTful backend application for managing candidate records. The project is bui
 - Maven Wrapper
 - JUnit 5, Mockito, and Spring MVC Test
 
-## Project structure
-
-```text
-src/
-├── main/
-│   ├── java/com/example/candidates/
-│   │   ├── controller/   # REST endpoints
-│   │   ├── entity/       # Candidate JPA entity and validation rules
-│   │   ├── exception/    # Custom exception and global exception handler
-│   │   ├── repository/   # Spring Data JPA repository and query methods
-│   │   ├── service/      # Candidate business logic
-│   │   └── CandidateManagementSystemApplication.java
-│   └── resources/
-│       └── application.properties
-└── test/java/com/example/candidates/
-    ├── controller/       # MockMvc controller tests
-    └── service/          # Mockito service unit tests
-```
-
-## Prerequisites
-
-- JDK 17 or later compatible with the configured Java release.
-- Git (for cloning and contributing).
-
-The Maven Wrapper is included, so a separate Maven installation is not required.
-
 ## Run locally
 
 1. Clone the repository:
@@ -203,16 +177,3 @@ Run only controller tests:
 ```powershell
 .\mvnw.cmd -Dtest=CandidateControllerTest test
 ```
-
-The service test class covers candidate retrieval, creation, duplicate-email checks, updates, deletion, searching, and filtering. The controller test class currently includes a MockMvc test for retrieving all candidates. Add further controller tests as the API test suite grows.
-
-## Notes and possible improvements
-
-- The API currently returns JPA entities directly; DTOs can be introduced to decouple API contracts from persistence models.
-- Pagination and sorting can be added for larger candidate datasets.
-- Consider adding integration tests for repository queries and database constraints.
-- For production use, replace the local H2 setup with a managed database and externalize configuration.
-
-## License
-
-No license has been specified yet. Unless a license is added, the repository is not granting standard open-source reuse permissions.
